@@ -12,34 +12,50 @@ The training process consists of three stages:
 
 ```
 .
-├── config.json                 # Full method: community, DPO, debate, and symbolic settings
-├── requirements.txt
-├── sft.py                      # Stage 2: supervised fine-tuning
-├── train.py                    # Stage 3: adversarial DPO loop
-├── data/
-│   ├── df_clean/               # Community tables used by preprocessing
-│   ├── raw_data/               # Tables read by sft.py and train.py
-│   │   └── preprocess.py
-│   ├── processed_data/         # Embeddings, graph tensors, id_tweet.json
-│   ├── sft_data/               # Instruction data produced by sft.py
-│   └── dpo_data/               # Preference pairs for each DPO epoch
-├── models/
-│   ├── discriminator.py        # BotRGCN, plus BIC / LMBot / SATAR adapters
-│   ├── generator.py
-│   ├── feature_extrator.py     # RoBERTa feature extraction
-│   ├── SFT/                    # Merged SFT checkpoints
-│   ├── DPO/                    # Merged DPO and symbolic-SFT checkpoints
-│   └── Detector/               # Detector checkpoints
-├── utils/                      # Debate gate, symbolic assistance, rewrite, DPO pool
-├── evaluation/                 # In-loop detection and cross-detector comparison
+├── Codes/
+│   ├── config.json             # Full method: community, DPO, debate, and symbolic settings
+│   ├── requirements.txt
+│   ├── sft.py                  # Stage 2: supervised fine-tuning
+│   ├── train.py                # Stage 3: adversarial DPO loop
+│   ├── data/
+│   │   ├── df_clean/           # Community tables copied from Datasets
+│   │   ├── raw_data/           # Tables read by sft.py and train.py
+│   │   │   └── preprocess.py
+│   │   ├── processed_data/     # Embeddings, graph tensors, id_tweet.json
+│   │   ├── sft_data/           # Instruction data produced by sft.py
+│   │   └── dpo_data/           # Preference pairs for each DPO epoch
+│   ├── models/
+│   │   ├── discriminator.py    # BotRGCN, plus BIC / LMBot / SATAR adapters
+│   │   ├── generator.py
+│   │   ├── feature_extrator.py # RoBERTa feature extraction
+│   │   ├── SFT/                # Merged SFT checkpoints
+│   │   ├── DPO/                # Merged DPO and symbolic-SFT checkpoints
+│   │   └── Detector/           # Detector checkpoints
+│   ├── utils/                  # Debate gate, symbolic assistance, rewrite, DPO pool
+│   └── evaluation/             # In-loop detection and cross-detector comparison
+├── Datasets/
+│   └── df_clean/
+│       └── community_4/        # Community dataset for reproduction
 └── README.md
 ```
+
+`Codes/` contains the implementation, and `Datasets/` contains the community dataset. The data directories under `Codes/` include local inputs and generated intermediate files.
 
 Held-out detector adapters load `models/BIC-main/TwiBot20/model.py` and `models/LMBot-main/GNNs.py` (with `RGT.py` and `SimpleHGN.py`). Those files come from the original detector repositories.
 
 ## Setup
 
 ### 1. Environment
+
+Install Git LFS and download the dataset files from the repository root:
+
+```bash
+git lfs install
+git lfs pull
+cd Codes
+```
+
+All subsequent commands are executed from the `Codes/` directory.
 
 ```bash
 pip install -r requirements.txt
@@ -51,7 +67,7 @@ Model weights are loaded from the official Hugging Face Hub, `https://huggingfac
 
 ### 2. Configuration
 
-`config.json` is the full method. `train.py` reads it from the repository root.
+`config.json` is the full method. `train.py` reads it from the `Codes/` directory.
 
 - `community`: community index. Override with the environment variable `TARGET_COMM`.
 - `DPO_trainer.beta`: `0.2`.
@@ -70,6 +86,13 @@ export DEEPSEEK_API_KEY=...
 The paper setting uses `deepseek-chat` at `https://api.deepseek.com`. The key is read from `DEEPSEEK_API_KEY` and is not printed.
 
 ## Data Preparation
+
+Copy the provided dataset into the working data directory:
+
+```bash
+mkdir -p data
+cp -r ../Datasets/df_clean data/
+```
 
 Use one community, numbered `COMM`. The commands below use community `4`.
 
@@ -156,7 +179,7 @@ Each outer round does the following:
 
 ## Evaluation
 
-From the repository root:
+From the `Codes/` directory:
 
 ```bash
 python evaluation/evaluate_all.py bot-only --config evaluation/configs/detection_comm4.yaml
