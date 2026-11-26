@@ -1,0 +1,13 @@
+torch
+transformers
+trl
+peft
+datasets
+pandas
+numpy
+scikit-learn
+scipy
+tqdm
+pyyaml
+torch-geometric
+einops
