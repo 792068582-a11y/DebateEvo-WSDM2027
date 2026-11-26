@@ -1,0 +1,27 @@
+# DebateEvo outputs scored by BotRGCN, BIC, LMBot, and SATAR.
+
+cross_detector:
+  community: 4
+  seed: 42
+  in_loop_detector: botrgcn
+  modes:
+    - bot_only
+    - mixed_population
+  generators:
+    - name: debateevo
+      dpo_epoch: 4
+      processed_data_dir: data/processed_data/community_4
+      dpo_tweets_dir: data/processed_data/community_4
+  detectors:
+    - type: botrgcn
+      epoch: 4
+      detector_folder: models/Detector
+    - type: bic
+      epoch: 4
+      detector_folder: models/Detector
+    - type: lmbot
+      epoch: 4
+      detector_folder: models/Detector
+    - type: satar
+      epoch: 4
+      detector_folder: models/Detector

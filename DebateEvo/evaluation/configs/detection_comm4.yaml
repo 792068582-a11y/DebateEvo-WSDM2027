@@ -1,0 +1,29 @@
+# DebateEvo BotRGCN in-loop. Paths are the outputs of preprocess.py and train.py.
+
+mixed_population:
+  community: 4
+  method: debateevo
+  detector_epoch: 4
+  dpo_epoch: 4
+  detector_type: botrgcn
+  detector_role: in_loop
+  seed: 42
+  device: cuda:0
+  allow_archive: false
+  processed_data_dir: data/processed_data/community_4
+  dpo_tweets_dir: data/processed_data/community_4
+  detector_folder: models/Detector
+
+bot_only:
+  community: 4
+  method: debateevo
+  detector_epoch: 4
+  dpo_epoch: 4
+  detector_type: botrgcn
+  detector_role: in_loop
+  seed: 42
+  device: cuda:0
+  allow_archive: false
+  processed_data_dir: data/processed_data/community_4
+  dpo_tweets_dir: data/processed_data/community_4
+  detector_folder: models/Detector
