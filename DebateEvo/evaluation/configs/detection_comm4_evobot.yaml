@@ -1,0 +1,29 @@
+# comm_4 检测评价 — EvoBot BotRGCN in-loop
+
+mixed_population:
+  community: 4
+  method: evobot
+  detector_epoch: 4
+  dpo_epoch: 4
+  detector_type: botrgcn
+  detector_role: in_loop
+  seed: 42
+  device: cuda:0
+  allow_archive: true
+  processed_data_dir: comm_4/EvoBot-BotRGCN/root_extras/processed_outputs/community_4
+  dpo_tweets_dir: comm_4/EvoBot-BotRGCN/root_extras/processed_outputs/community_4
+  detector_folder: comm_4/EvoBot-BotRGCN/models/Detector
+
+bot_only:
+  community: 4
+  method: evobot
+  detector_epoch: 4
+  dpo_epoch: 4
+  detector_type: botrgcn
+  detector_role: in_loop
+  seed: 42
+  device: cuda:0
+  allow_archive: true
+  processed_data_dir: comm_4/EvoBot-BotRGCN/root_extras/processed_outputs/community_4
+  dpo_tweets_dir: comm_4/EvoBot-BotRGCN/root_extras/processed_outputs/community_4
+  detector_folder: comm_4/EvoBot-BotRGCN/models/Detector

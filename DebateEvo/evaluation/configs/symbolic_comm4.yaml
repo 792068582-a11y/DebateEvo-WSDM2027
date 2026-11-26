@@ -1,0 +1,5 @@
+# §8.2 Symbolic pipeline — DebateEvo BotRGCN comm_4
+symbolic:
+  community: 4
+  human_gate_dir: comm_4/SALFEvo-BotRGCN/data/processed_data/community_4
+  epochs: [0, 1, 2, 3, 4]

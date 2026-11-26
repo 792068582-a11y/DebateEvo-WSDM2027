@@ -1,0 +1,8 @@
+# §9 效率审计 — comm_4 训练日志
+efficiency:
+  community: 4
+  logs:
+    - label: SALFEvo-BotRGCN
+      path: comm_4/SALFEvo-BotRGCN/train_comm4_experiment5.log
+    - label: EvoBot-BotRGCN
+      path: comm_4/EvoBot-BotRGCN/train_comm4_experiment5.log

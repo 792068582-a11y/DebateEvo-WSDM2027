@@ -1,0 +1,32 @@
+# comm_4 跨检测器泛化（§6.2）
+# EVAL_ALLOW_ARCHIVE=1 python evaluation/evaluate_all.py cross-detector --config ...
+
+cross_detector:
+  community: 4
+  seed: 42
+  in_loop_detector: botrgcn
+  modes:
+    - bot_only
+    - mixed_population
+  generators:
+    - name: evobot
+      dpo_epoch: 4
+      processed_data_dir: comm_4/EvoBot-BotRGCN/root_extras/processed_outputs/community_4
+      dpo_tweets_dir: comm_4/EvoBot-BotRGCN/root_extras/processed_outputs/community_4
+    - name: debateevo
+      dpo_epoch: 4
+      processed_data_dir: comm_4/EvoBot-BotRGCN/root_extras/processed_outputs/community_4
+      dpo_tweets_dir: comm_4/SALFEvo-BotRGCN/data/processed_data/community_4
+  detectors:
+    - type: botrgcn
+      epoch: 4
+      detector_folder: comm_4/SALFEvo-BotRGCN/models/Detector
+    - type: bic
+      epoch: 4
+      detector_folder: comm_4/EvoBot-BIC/models/Detector
+    - type: lmbot
+      epoch: 4
+      detector_folder: comm_4/EvoBot-LMBot/models/Detector
+    - type: satar
+      epoch: 4
+      detector_folder: comm_4/EvoBot-SATAR/models/Detector

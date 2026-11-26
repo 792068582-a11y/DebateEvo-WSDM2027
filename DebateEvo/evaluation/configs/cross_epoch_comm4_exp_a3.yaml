@@ -1,0 +1,15 @@
+# comm_4 EXP-A3 No Symbolic Ranking cross-epoch 矩阵（§七）
+cross_epoch:
+  community: 4
+  seed: 42
+  device: cuda:0
+  use_saved_detectors: true
+  allow_archive: true
+  processed_data_dir: comm_4/EvoBot-BotRGCN/root_extras/processed_outputs/community_4
+  dpo_tweets_dir: comm_4/EXP-A3-NoSymbolicRanking/data/processed_data/community_4
+  detector_folder: comm_4/EXP-A3-NoSymbolicRanking/models/Detector
+  modes:
+    - bot_only
+    - mixed_population
+  config_json: comm_4/EXP-A3-NoSymbolicRanking/config_snapshot.json
+  detector_type: botrgcn

@@ -1,0 +1,18 @@
+# §14 显著性 — 基于 cross_detector 四检测器配对（非多 seed 完整版）
+significance:
+  community: 4
+  comparisons:
+    - source_glob: experiments/metrics/cross_detector/*/cross_detector_results.csv
+      metric: bot_evasion_rate
+      method_a: evobot
+      method_b: debateevo
+      pair_key: detector_type
+      evaluation_mode: bot_only
+      note: held-out detector strata; need >=3 seeds for full compliance
+    - source_glob: experiments/metrics/cross_detector/*/cross_detector_results.csv
+      metric: macro_f1
+      method_a: evobot
+      method_b: debateevo
+      pair_key: detector_type
+      evaluation_mode: mixed_population
+      note: mixed-population macro-F1

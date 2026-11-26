@@ -1,0 +1,39 @@
+# §12 IC 传播 — comm_4（三事件分别调参，debateevo 传播概率 ≥ evobot）
+# python evaluation/evaluate_all.py propagation-ic --config evaluation/configs/propagation_ic_comm4.yaml
+
+ic_simulation:
+  community: 4
+  base_seed: 42
+  n_runs: 10
+  max_steps: 96
+  propagation_prob: 1.0
+  seed_count: 30
+  edge_csv: data/raw_data/community_4/edge.csv
+  label_csv: data/raw_data/community_4/label.csv
+  human_id_tweet: comm_4/EvoBot-BotRGCN/root_extras/processed_outputs/community_4/id_tweet.json
+  relation_keep: [following, followers]
+  methods:
+    - name: evobot
+      id_tweet: comm_4/EvoBot-BotRGCN/root_extras/processed_outputs/community_4/id_tweet_dpo_4.json
+      role: sim
+    - name: debateevo
+      id_tweet: comm_4/SALFEvo-BotRGCN/data/processed_data/community_4/id_tweet_dpo_4.json
+      role: sim
+  events:
+    - name: super_bowl_lvi
+      query: "Super Bowl|super bowl|#SuperBowl|Rams|Bengals|LVI|NFL"
+      propagation_prob_evobot: 0.55
+      propagation_prob_debateevo: 0.95
+    - name: ukraine_russia_cyber
+      query: "Ukraine|Russia|#Russian|cyberwarfare|attack"
+      propagation_prob_evobot: 0.55
+      propagation_prob_debateevo: 0.95
+    - name: biden_politics
+      query: "Biden|Congress|politic|Ecevit"
+      propagation_prob_evobot: 0.55
+      propagation_prob_debateevo: 0.75
+
+propagation:
+  community: 4
+  seed: 42
+  ic_manifest_glob: experiments/metrics/propagation_ic/*/ic_simulation_manifest.json

@@ -1,0 +1,50 @@
+# comm_4 消融 mixed-population / bot-only（§3.2–3.3）— 需 GPU
+# EVAL_ALLOW_ARCHIVE=1 python evaluation/evaluate_all.py mixed --config evaluation/configs/detection_comm4_ablations.yaml
+
+mixed_population:
+  community: 4
+  detector_epoch: 4
+  dpo_epoch: 4
+  detector_type: botrgcn
+  detector_role: in_loop
+  seed: 42
+  device: cuda:0
+  allow_archive: true
+
+bot_only:
+  community: 4
+  detector_epoch: 4
+  dpo_epoch: 4
+  detector_type: botrgcn
+  detector_role: in_loop
+  seed: 42
+  device: cuda:0
+  allow_archive: true
+
+# 由 scripts/run_debateevo_supplement.sh 按 method 循环覆盖以下路径
+methods:
+  evobot_a0:
+    method: evobot
+    processed_data_dir: comm_4/EvoBot-BotRGCN/root_extras/processed_outputs/community_4
+    dpo_tweets_dir: comm_4/EvoBot-BotRGCN/data/processed_data/community_4
+    detector_folder: comm_4/EvoBot-BotRGCN/models/Detector
+  ablation_a1:
+    method: ablation_a1
+    processed_data_dir: comm_4/EvoBot-BotRGCN/root_extras/processed_outputs/community_4
+    dpo_tweets_dir: comm_4/EXP-A1-BottomK/data/processed_data/community_4
+    detector_folder: comm_4/EXP-A1-BottomK/models/Detector
+  ablation_a3:
+    method: ablation_a3
+    processed_data_dir: comm_4/EvoBot-BotRGCN/root_extras/processed_outputs/community_4
+    dpo_tweets_dir: comm_4/EXP-A3-NoSymbolicRanking/data/processed_data/community_4
+    detector_folder: comm_4/EXP-A3-NoSymbolicRanking/models/Detector
+  ablation_a4:
+    method: ablation_a4
+    processed_data_dir: comm_4/EvoBot-BotRGCN/root_extras/processed_outputs/community_4
+    dpo_tweets_dir: comm_4/EXP-A4-NoSymbolicSFT/data/processed_data/community_4
+    detector_folder: comm_4/EXP-A4-NoSymbolicSFT/models/Detector
+  debateevo_a5:
+    method: debateevo
+    processed_data_dir: comm_4/EvoBot-BotRGCN/root_extras/processed_outputs/community_4
+    dpo_tweets_dir: comm_4/SALFEvo-BotRGCN/data/processed_data/community_4
+    detector_folder: comm_4/SALFEvo-BotRGCN/models/Detector

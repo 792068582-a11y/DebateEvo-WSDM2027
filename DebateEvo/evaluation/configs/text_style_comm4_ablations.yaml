@@ -1,0 +1,13 @@
+# comm_4 消融 + 主线 text-style（§3.1 / debateevo Q5）
+text_style:
+  community: 4
+  seed: 42
+  max_tweets_per_user: 20
+  audit_sample_size: 50
+  corpora:
+    human: data/processed_data_backup_comm4/id_tweet.json
+    evobot_a0: comm_4/EvoBot-BotRGCN/root_extras/processed_outputs/community_4/id_tweet_dpo_4.json
+    ablation_a1_bottomk: comm_4/EXP-A1-BottomK/data/processed_data/community_4/id_tweet_dpo_4.json
+    ablation_a3_no_sym_rank: comm_4/EXP-A3-NoSymbolicRanking/data/processed_data/community_4/id_tweet_dpo_4.json
+    ablation_a4_no_sym_sft: comm_4/EXP-A4-NoSymbolicSFT/data/processed_data/community_4/id_tweet_dpo_4.json
+    debateevo_a5: comm_4/SALFEvo-BotRGCN/data/processed_data/community_4/id_tweet_dpo_4.json
